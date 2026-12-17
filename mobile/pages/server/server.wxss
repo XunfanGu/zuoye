@@ -1,0 +1,39 @@
+.server-input {
+  flex: 1;
+  font-size: 26rpx;
+  padding: 16rpx 0;
+}
+
+.test-btn {
+  margin-top: 28rpx;
+}
+
+.reset-btn {
+  margin-top: 20rpx;
+  border-color: #d8d8d4;
+  color: #8a8a86;
+}
+
+.result {
+  margin-top: 22rpx;
+  padding: 20rpx 24rpx;
+  border: 2rpx solid #111111;
+  font-size: 22rpx;
+  line-height: 1.6;
+}
+
+.result.fail {
+  border-style: dashed;
+}
+
+.tip {
+  padding: 18rpx 0;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #444440;
+  border-bottom: 1rpx solid #e2e2df;
+}
+
+.tip:last-child {
+  border-bottom: none;
+}

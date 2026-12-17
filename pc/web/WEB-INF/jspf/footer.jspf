@@ -1,0 +1,2 @@
+<%@ page pageEncoding="UTF-8" %>
+<script src="${ctx}/js/app.js"></script>

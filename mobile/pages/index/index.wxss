@@ -1,0 +1,101 @@
+.quick {
+  display: flex;
+  margin: 32rpx 40rpx 0;
+  border: 2rpx solid #111111;
+  background: #ffffff;
+}
+
+.quick-item {
+  flex: 1;
+  padding: 32rpx;
+}
+
+.quick-item + .quick-item {
+  border-left: 2rpx solid #111111;
+}
+
+.quick-no {
+  font-size: 20rpx;
+  color: #8a8a86;
+  letter-spacing: 2rpx;
+}
+
+.quick-title {
+  margin-top: 12rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+.quick-desc {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #8a8a86;
+}
+
+.profile-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 24rpx;
+}
+
+.profile-name {
+  font-size: 34rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+.profile-mask {
+  font-size: 22rpx;
+  color: #8a8a86;
+}
+
+.profile-ins {
+  margin-top: 14rpx;
+  font-size: 22rpx;
+  color: #444440;
+  line-height: 1.6;
+}
+
+.login-tip {
+  padding: 34rpx 32rpx;
+  font-size: 26rpx;
+  letter-spacing: 1rpx;
+  color: #111111;
+}
+
+.dept-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx 0;
+  border-bottom: 1rpx solid #e2e2df;
+  font-size: 28rpx;
+}
+
+.dept-row:last-child {
+  border-bottom: none;
+}
+
+.dept-location {
+  margin-left: 16rpx;
+  font-size: 22rpx;
+  color: #8a8a86;
+}
+
+.dept-arrow {
+  color: #8a8a86;
+}
+
+.tip {
+  padding: 18rpx 0;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #444440;
+  border-bottom: 1rpx solid #e2e2df;
+}
+
+.tip:last-child {
+  border-bottom: none;
+}

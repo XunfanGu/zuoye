@@ -1,0 +1,31 @@
+{
+  "pages": [
+    "mobile/pages/index/index",
+    "mobile/pages/register/register",
+    "mobile/pages/records/records",
+    "mobile/pages/mine/mine",
+    "mobile/pages/login/login",
+    "mobile/pages/server/server"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#111111",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "门诊挂号",
+    "backgroundColor": "#f5f5f3",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#8a8a86",
+    "selectedColor": "#111111",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "mobile/pages/index/index", "text": "首页" },
+      { "pagePath": "mobile/pages/register/register", "text": "挂号" },
+      { "pagePath": "mobile/pages/records/records", "text": "挂号记录" },
+      { "pagePath": "mobile/pages/mine/mine", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "mobile/sitemap.json"
+}

@@ -1,0 +1,87 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-kicker">APPOINTMENT</view>
+    <view class="hero-title">预约挂号</view>
+    <view class="hero-sub">依次选择科室、医生与就诊日期，号源实时来自门诊数据库</view>
+  </view>
+
+  <view class="section" wx:if="{{patient}}">
+    <view class="section-head">
+      <text class="section-no">00</text>
+      <text class="section-title">就诊人</text>
+      <text class="section-extra">{{patient.patientNo}}</text>
+    </view>
+    <view class="patient-line">
+      <text>{{patient.name}}</text>
+      <text class="muted">{{patient.idCardMask}}</text>
+    </view>
+  </view>
+
+  <view class="section patient-tip" wx:else>
+    <text>未登录时无法提交挂号，请先到「我的」完成身份核验。</text>
+  </view>
+
+  <view wx:if="{{error}}" class="notice" bindtap="goServer">{{error}}（点击设置服务器地址）</view>
+
+  <view class="section">
+    <view class="section-head">
+      <text class="section-no">01</text>
+      <text class="section-title">就诊信息</text>
+    </view>
+
+    <picker mode="selector" range="{{deptNames}}" value="{{deptIndex < 0 ? 0 : deptIndex}}" bindchange="onDeptChange">
+      <view class="field">
+        <text class="field-label">就诊科室</text>
+        <text class="field-value {{deptIndex < 0 ? 'placeholder' : ''}}">{{deptIndex < 0 ? '请选择科室' : deptNames[deptIndex]}}</text>
+      </view>
+    </picker>
+
+    <picker mode="selector" range="{{doctorNames}}" value="{{doctorIndex < 0 ? 0 : doctorIndex}}" disabled="{{doctors.length === 0}}" bindchange="onDoctorChange">
+      <view class="field">
+        <text class="field-label">就诊医生</text>
+        <text class="field-value {{doctorIndex < 0 ? 'placeholder' : ''}}">{{doctorIndex < 0 ? '请选择医生' : doctorNames[doctorIndex]}}</text>
+      </view>
+    </picker>
+
+    <picker mode="date" start="{{today}}" value="{{date}}" bindchange="onDateChange">
+      <view class="field">
+        <text class="field-label">就诊日期</text>
+        <text class="field-value">{{date}}</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <text class="section-no">02</text>
+      <text class="section-title">选择号源</text>
+      <text class="section-extra">{{loading ? '加载中' : schedules.length + ' 个时段'}}</text>
+    </view>
+
+    <view class="schedule-list">
+      <view
+        wx:for="{{schedules}}"
+        wx:key="id"
+        class="schedule {{scheduleId === item.id ? 'active' : ''}} {{item.remainNum <= 0 ? 'disabled' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onSelectSchedule"
+      >
+        <view class="schedule-main">
+          <view class="schedule-period">{{item.periodText}}</view>
+          <view class="schedule-meta">余号 {{item.remainNum}} / {{item.totalNum}}</view>
+        </view>
+        <view class="schedule-fee">￥{{item.regFee}}</view>
+      </view>
+
+      <view wx:if="{{!loading && schedules.length === 0}}" class="empty">{{doctorIndex < 0 ? '请选择医生后查看号源' : '该医生当日暂无可挂号源，请更换就诊日期'}}</view>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="bottom-fee">
+      <text class="bottom-fee-label">挂号费</text>
+      <text class="bottom-fee-value">￥{{selectedFee}}</text>
+    </view>
+    <view class="bottom-btn btn-primary {{scheduleId === 0 || submitting ? 'disabled' : ''}}" bindtap="onSubmit">{{submitting ? '提交中...' : '确认挂号'}}</view>
+  </view>
+</view>

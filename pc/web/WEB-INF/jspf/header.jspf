@@ -1,0 +1,53 @@
+<%@ page pageEncoding="UTF-8" %>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<div class="topbar no-print" data-role="${sessionScope.loginUser.role}">
+    <div class="topbar-inner">
+        <c:choose>
+            <c:when test="${sessionScope.loginUser.role == 'admin'}">
+                <a class="brand" href="${ctx}/admin/index">
+                    <span class="brand-mark">＋</span>
+                    <span>安康诊所<small>管理控制台</small></span>
+                </a>
+            </c:when>
+            <c:when test="${sessionScope.loginUser.role == 'doctor'}">
+                <a class="brand" href="${ctx}/doctor/index">
+                    <span class="brand-mark">＋</span>
+                    <span>安康诊所<small>医生工作站</small></span>
+                </a>
+            </c:when>
+            <c:otherwise>
+                <a class="brand" href="${ctx}/window/index">
+                    <span class="brand-mark">＋</span>
+                    <span>安康诊所<small>双通道挂号系统</small></span>
+                </a>
+            </c:otherwise>
+        </c:choose>
+        <nav class="nav">
+            <c:if test="${sessionScope.loginUser.role == 'window'}">
+                <a href="${ctx}/window/index" class="${activeMenu == 'home' ? 'active' : ''}">工作台</a>
+                <a href="${ctx}/window/patient" class="${activeMenu == 'patient' ? 'active' : ''}">患者建档</a>
+                <a href="${ctx}/window/patients" class="${activeMenu == 'patients' ? 'active' : ''}">患者档案</a>
+                <a href="${ctx}/window/register" class="${activeMenu == 'register' ? 'active' : ''}">窗口挂号</a>
+                <a href="${ctx}/window/registers" class="${activeMenu == 'registers' ? 'active' : ''}">挂号记录 / 退号</a>
+                <a href="${ctx}/window/settlements" class="${activeMenu == 'settlements' ? 'active' : ''}">收费结算</a>
+            </c:if>
+            <c:if test="${sessionScope.loginUser.role == 'admin'}">
+                <a href="${ctx}/admin/index" class="${activeMenu == 'adminHome' ? 'active' : ''}">管理首页</a>
+                <a href="${ctx}/admin/depts" class="${activeMenu == 'depts' ? 'active' : ''}">科室管理</a>
+                <a href="${ctx}/admin/doctors" class="${activeMenu == 'doctors' ? 'active' : ''}">医生管理</a>
+                <a href="${ctx}/admin/schedules" class="${activeMenu == 'schedules' ? 'active' : ''}">排班管理</a>
+                <a href="${ctx}/admin/diseases" class="${activeMenu == 'diseases' ? 'active' : ''}">病种目录</a>
+                <a href="${ctx}/admin/finance" class="${activeMenu == 'finance' ? 'active' : ''}">财务统计</a>
+                <a href="${ctx}/admin/recon" class="${activeMenu == 'recon' ? 'active' : ''}">医保对账</a>
+                <a href="${ctx}/admin/users" class="${activeMenu == 'users' ? 'active' : ''}">账号管理</a>
+            </c:if>
+            <c:if test="${sessionScope.loginUser.role == 'doctor'}">
+                <a href="${ctx}/doctor/index" class="${activeMenu == 'doctor' ? 'active' : ''}">我的待诊</a>
+            </c:if>
+        </nav>
+        <div class="user-area">
+            <span class="user-chip"><b>${sessionScope.loginUser.realName}</b> · ${sessionScope.loginUser.roleText}</span>
+            <a class="btn btn-ghost btn-sm" href="${ctx}/logout">退出</a>
+        </div>
+    </div>
+</div>

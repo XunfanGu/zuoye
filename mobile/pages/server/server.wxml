@@ -1,0 +1,40 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-kicker">SERVER SETTINGS</view>
+    <view class="hero-title">服务器地址</view>
+    <view class="hero-sub">真机不能使用 localhost，请填写电脑的局域网 IP</view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <text class="section-no">01</text>
+      <text class="section-title">电脑端服务地址</text>
+    </view>
+    <view class="field">
+      <input
+        class="server-input"
+        type="text"
+        placeholder="http://192.168.1.8:8080/clinic"
+        value="{{url}}"
+        bindinput="onInput"
+      />
+    </view>
+    <view class="btn-primary test-btn {{testing ? 'disabled' : ''}}" bindtap="onTest">{{testing ? '连接中...' : '测试并保存'}}</view>
+    <view wx:if="{{result}}" class="result {{resultOk ? 'ok' : 'fail'}}">{{result}}</view>
+    <view class="btn-ghost reset-btn" bindtap="onReset">恢复默认地址</view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <text class="section-no">02</text>
+      <text class="section-title">连接步骤</text>
+    </view>
+    <view class="tip">1. 手机开热点、电脑连热点时，手机自身就是网管（通常 192.168.43.1），电脑会获得 192.168.43.x 的地址。</view>
+    <view class="tip">2. 电脑按 Win+R 输入 cmd，执行 ipconfig，取 WLAN 网卡的 IPv4 地址（如 192.168.43.150），不要填 VMware、VPN 或 169.254 开头的地址。</view>
+    <view class="tip">3. 在电脑上启动 Tomcat，浏览器访问 http://电脑IP:8080/clinic 能打开即表示服务正常。</view>
+    <view class="tip">4. 将地址按 http://电脑IP:8080/clinic 填入上方输入框，点击测试并保存。</view>
+    <view class="tip">5. 若提示连接失败，请在 Windows 防火墙放行 8080 端口入站规则（热点网络常被识别为公用网络）。</view>
+  </view>
+
+  <view class="footer-note">MOBILE CLIENT · 手机端</view>
+</view>

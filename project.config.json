@@ -1,0 +1,36 @@
+{
+  "miniprogramRoot": "./",
+  "compileType": "miniprogram",
+  "appid": "wx3890e101654931e0",
+  "projectname": "zhensuoxitong-mobile",
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "uglifyFileName": false,
+    "enhance": true,
+    "packNpmRelationList": [],
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "useCompilerPlugins": false,
+    "minifyWXML": true
+  },
+  "packOptions": {
+    "ignore": [
+      { "type": "folder", "value": "pc" },
+      { "type": "folder", "value": "build" },
+      { "type": "folder", "value": "out" },
+      { "type": "folder", "value": "third-party" },
+      { "type": "folder", "value": ".idea" },
+      { "type": "folder", "value": ".screenshots" },
+      { "type": "file", "value": "未完成工作项清单.md" },
+      { "type": "file", "value": "zhensuoxitong.iml" }
+    ],
+    "include": []
+  },
+  "simulatorPluginLibVersion": {},
+  "editorSetting": {}
+}

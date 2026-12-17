@@ -1,0 +1,89 @@
+.filters {
+  display: flex;
+  margin: 32rpx 40rpx 0;
+  border: 2rpx solid #111111;
+  background: #ffffff;
+}
+
+.filter {
+  flex: 1;
+  text-align: center;
+  padding: 22rpx 0;
+  font-size: 22rpx;
+  letter-spacing: 1rpx;
+}
+
+.filter + .filter {
+  border-left: 1rpx solid #e2e2df;
+}
+
+.filter.active {
+  background: #111111;
+  color: #ffffff;
+}
+
+.record {
+  margin: 24rpx 40rpx 0;
+  padding: 30rpx;
+  background: #ffffff;
+  border: 2rpx solid #111111;
+}
+
+.record-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18rpx;
+  border-bottom: 1rpx solid #e2e2df;
+}
+
+.record-no {
+  font-size: 22rpx;
+  letter-spacing: 1rpx;
+  color: #8a8a86;
+}
+
+.record-status {
+  font-size: 22rpx;
+  padding: 4rpx 14rpx;
+  border: 2rpx solid #111111;
+}
+
+.record-title {
+  margin-top: 22rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.record-meta {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #8a8a86;
+}
+
+.record-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 22rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #e2e2df;
+}
+
+.record-channel {
+  font-size: 20rpx;
+  color: #a8a8a4;
+}
+
+.record-refund {
+  font-size: 22rpx;
+  padding: 8rpx 20rpx;
+  border: 2rpx solid #111111;
+}
+
+.login-tip {
+  padding: 34rpx 32rpx;
+  font-size: 26rpx;
+  color: #111111;
+}

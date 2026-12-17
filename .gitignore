@@ -1,0 +1,26 @@
+# 编译产物
+out/
+pc/build/
+*.class
+*.war
+*.jar.tmp
+
+# IDE 配置
+.idea/
+*.iml
+.settings/
+.project
+.classpath
+
+# 第三方可执行程序（模拟医保平台运行包）
+third-party/
+
+# 本地私有配置与日志
+project.private.config.json
+*.log
+logs/
+.screenshots/
+
+# 系统文件
+Thumbs.db
+.DS_Store

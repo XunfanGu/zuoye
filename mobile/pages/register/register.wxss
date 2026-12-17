@@ -1,0 +1,19 @@
+.patient-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 24rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.schedule.disabled {
+  border-color: #d8d8d4;
+  opacity: 0.45;
+}
+
+.schedule.disabled.active {
+  background: #ffffff;
+  color: #111111;
+  opacity: 0.45;
+}

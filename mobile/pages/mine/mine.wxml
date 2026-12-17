@@ -1,0 +1,96 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-kicker">PATIENT CENTER</view>
+    <view class="hero-title">我的</view>
+    <view class="hero-sub">就诊人档案与参保信息均来自门诊数据库</view>
+  </view>
+
+  <view class="section" wx:if="{{patient}}">
+    <view class="profile">
+      <view class="avatar">患</view>
+      <view class="profile-info">
+        <view class="profile-name">{{patient.name}}</view>
+        <view class="row-desc">{{patient.patientNo}} ｜ 病历号 {{patient.medicalNo || '-'}}</view>
+      </view>
+    </view>
+    <view class="field">
+      <text class="field-label">身份证</text>
+      <text class="field-value">{{patient.idCardMask}}</text>
+    </view>
+    <view class="field">
+      <text class="field-label">手机号</text>
+      <text class="field-value">{{patient.phoneMask}}</text>
+    </view>
+    <view class="field">
+      <text class="field-label">性别</text>
+      <text class="field-value">{{patient.gender || '-'}}</text>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{patient}}">
+    <view class="section-head">
+      <text class="section-no">01</text>
+      <text class="section-title">参保信息</text>
+      <text class="section-extra">医保库</text>
+    </view>
+    <block wx:if="{{patient.insurance}}">
+      <view class="field">
+        <text class="field-label">参保类型</text>
+        <text class="field-value">{{patient.insurance.personTypeText}}</text>
+      </view>
+      <view class="field">
+        <text class="field-label">参保地</text>
+        <text class="field-value">{{patient.insurance.region}}</text>
+      </view>
+      <view class="field">
+        <text class="field-label">医保卡号</text>
+        <text class="field-value">{{patient.insurance.cardNo || '-'}}</text>
+      </view>
+      <view class="field">
+        <text class="field-label">个人账户余额</text>
+        <text class="field-value">￥{{patient.insurance.accountBalance}}</text>
+      </view>
+    </block>
+    <view wx:else class="empty">未匹配到参保信息，可按自费就诊</view>
+  </view>
+
+  <view class="section" wx:else>
+    <view class="empty">未登录 · 请先完成身份证与手机号核验</view>
+    <view class="btn-primary login-btn" bindtap="goLogin">验证身份并登录</view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <text class="section-no">02</text>
+      <text class="section-title">帮助</text>
+    </view>
+    <view class="row" data-text="请到门诊一楼服务台咨询" bindtap="onServiceTap">
+      <text class="row-title">联系客服</text>
+      <text class="row-arrow">→</text>
+    </view>
+    <view class="row" data-text="退号时间窗：上午 12:00 / 下午 17:30 前" bindtap="onServiceTap">
+      <text class="row-title">退号规则</text>
+      <text class="row-arrow">→</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <text class="section-no">03</text>
+      <text class="section-title">连接设置</text>
+    </view>
+    <view class="row" bindtap="goServer">
+      <view>
+        <view class="row-title">服务器地址</view>
+        <view class="row-desc">{{baseUrl}}</view>
+      </view>
+      <text class="row-arrow">→</text>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{patient}}">
+    <view class="btn-ghost" bindtap="onLogout">退出登录</view>
+  </view>
+
+  <view class="footer-note">MOBILE CLIENT · 手机端</view>
+</view>

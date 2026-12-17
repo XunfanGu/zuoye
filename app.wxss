@@ -1,0 +1,273 @@
+/* 全局极简黑白杂志风：直角、细线分割、黑白反转 */
+page {
+  background: #f5f5f3;
+  color: #111111;
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 28rpx;
+}
+
+.page {
+  min-height: 100vh;
+  padding-bottom: 180rpx;
+  box-sizing: border-box;
+}
+
+/* 页头 */
+.hero {
+  background: #111111;
+  color: #ffffff;
+  padding: 48rpx 40rpx 40rpx;
+}
+
+.hero-kicker {
+  font-size: 20rpx;
+  letter-spacing: 4rpx;
+  color: #a8a8a4;
+}
+
+.hero-title {
+  margin-top: 16rpx;
+  font-size: 56rpx;
+  font-weight: 600;
+  letter-spacing: 4rpx;
+}
+
+.hero-sub {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #bdbdb9;
+  line-height: 1.6;
+}
+
+/* 提示条 */
+.notice {
+  margin: 24rpx 40rpx 0;
+  padding: 20rpx 24rpx;
+  border: 2rpx dashed #111111;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: #333333;
+  background: #ffffff;
+}
+
+/* 区块 */
+.section {
+  margin: 32rpx 40rpx 0;
+  background: #ffffff;
+  border: 2rpx solid #111111;
+  padding: 32rpx;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #111111;
+}
+
+.section-no {
+  font-size: 22rpx;
+  letter-spacing: 2rpx;
+  color: #8a8a86;
+  margin-right: 16rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+.section-extra {
+  margin-left: auto;
+  font-size: 22rpx;
+  color: #8a8a86;
+}
+
+/* 表单行 */
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx 0;
+  border-bottom: 1rpx solid #e2e2df;
+}
+
+.field:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.field-label {
+  font-size: 26rpx;
+  color: #555551;
+  letter-spacing: 1rpx;
+}
+
+.field-value {
+  font-size: 28rpx;
+  font-weight: 500;
+  max-width: 60%;
+  text-align: right;
+}
+
+.field-value.placeholder {
+  color: #a8a8a4;
+  font-weight: 400;
+}
+
+/* 号源卡片 */
+.schedule-list {
+  margin-top: 8rpx;
+}
+
+.schedule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 24rpx;
+  border: 2rpx solid #d8d8d4;
+  margin-top: 20rpx;
+}
+
+.schedule.active {
+  border-color: #111111;
+  background: #111111;
+  color: #ffffff;
+}
+
+.schedule-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.schedule-period {
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.schedule-meta {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #8a8a86;
+}
+
+.schedule.active .schedule-meta {
+  color: #bdbdb9;
+}
+
+.schedule-fee {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+/* 空状态 */
+.empty {
+  padding: 56rpx 0;
+  text-align: center;
+  font-size: 24rpx;
+  color: #8a8a86;
+  letter-spacing: 1rpx;
+}
+
+/* 按钮 */
+.btn-primary {
+  background: #111111;
+  color: #ffffff;
+  text-align: center;
+  font-size: 30rpx;
+  letter-spacing: 4rpx;
+  padding: 30rpx 0;
+  border: 2rpx solid #111111;
+}
+
+.btn-primary.disabled {
+  background: #ffffff;
+  color: #a8a8a4;
+  border-color: #d8d8d4;
+}
+
+.btn-ghost {
+  background: #ffffff;
+  color: #111111;
+  text-align: center;
+  font-size: 26rpx;
+  letter-spacing: 2rpx;
+  padding: 24rpx 0;
+  border: 2rpx solid #111111;
+}
+
+/* 底部操作栏 */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #ffffff;
+  border-top: 2rpx solid #111111;
+  padding: 20rpx 40rpx calc(20rpx + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+}
+
+.bottom-fee {
+  display: flex;
+  flex-direction: column;
+  margin-right: 32rpx;
+}
+
+.bottom-fee-label {
+  font-size: 20rpx;
+  color: #8a8a86;
+  letter-spacing: 2rpx;
+}
+
+.bottom-fee-value {
+  font-size: 40rpx;
+  font-weight: 600;
+}
+
+.bottom-btn {
+  flex: 1;
+}
+
+/* 列表行 */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx 0;
+  border-bottom: 1rpx solid #e2e2df;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row-title {
+  font-size: 28rpx;
+}
+
+.row-desc {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #8a8a86;
+}
+
+.row-arrow {
+  font-size: 26rpx;
+  color: #8a8a86;
+}
+
+.muted {
+  color: #8a8a86;
+}
+
+.footer-note {
+  margin: 48rpx 40rpx 0;
+  font-size: 20rpx;
+  color: #a8a8a4;
+  letter-spacing: 1rpx;
+  text-align: center;
+}

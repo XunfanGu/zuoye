@@ -1,0 +1,53 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-kicker">MY APPOINTMENTS</view>
+    <view class="hero-title">挂号记录</view>
+    <view class="hero-sub">查看候诊状态、结算信息与退号申请</view>
+  </view>
+
+  <view class="section login-tip" wx:if="{{!loggedIn}}" bindtap="goLogin">
+    <text>未登录 · 点击验证身份后查看本人挂号记录</text>
+  </view>
+
+  <block wx:else>
+    <view class="filters">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="value"
+        class="filter {{filter === item.value ? 'active' : ''}}"
+        data-value="{{item.value}}"
+        bindtap="onFilter"
+      >{{item.label}}</view>
+    </view>
+
+    <view wx:if="{{error}}" class="notice" bindtap="goServer">{{error}}（点击设置服务器地址）</view>
+
+    <view
+      wx:for="{{visibleRecords}}"
+      wx:key="id"
+      class="record"
+      data-id="{{item.id}}"
+      bindtap="onRecordTap"
+    >
+      <view class="record-head">
+        <text class="record-no">{{item.regNo}}</text>
+        <text class="record-status">{{item.statusText}}</text>
+      </view>
+      <view class="record-title">{{item.deptName}} · {{item.doctorName}}</view>
+      <view class="record-meta">{{item.workDate}} {{item.periodText}} ｜ 挂号费 ￥{{item.regFee}}</view>
+      <view class="record-foot">
+        <text class="record-channel">{{item.channelText}} · {{item.createTime}}</text>
+        <view
+          wx:if="{{item.refundable}}"
+          class="record-refund"
+          data-id="{{item.id}}"
+          catchtap="onRefund"
+        >申请退号</view>
+      </view>
+    </view>
+
+    <view wx:if="{{!loading && visibleRecords.length === 0}}" class="empty">暂无挂号记录</view>
+  </block>
+
+  <view class="footer-note">MOBILE CLIENT · 手机端</view>
+</view>

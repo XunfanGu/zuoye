@@ -1,0 +1,70 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-kicker">OUTPATIENT SERVICE</view>
+    <view class="hero-title">门诊挂号</view>
+    <view class="hero-sub">线上预约挂号 · 号源实时同步 · 到院自助机取号</view>
+  </view>
+
+  <view class="section" wx:if="{{patient}}">
+    <view class="section-head">
+      <text class="section-no">00</text>
+      <text class="section-title">就诊人</text>
+      <text class="section-extra">{{patient.patientNo}}</text>
+    </view>
+    <view class="profile-line">
+      <text class="profile-name">{{patient.name}}</text>
+      <text class="profile-mask">{{patient.idCardMask}}</text>
+    </view>
+    <view class="profile-ins" wx:if="{{patient.insurance}}">
+      {{patient.insurance.personTypeText}} · {{patient.insurance.region}} · 账户余额 ￥{{patient.insurance.accountBalance}}
+    </view>
+    <view class="profile-ins muted" wx:else>未匹配到参保信息，可按自费就诊</view>
+  </view>
+
+  <view class="section login-tip" wx:else bindtap="goLogin">
+    <text>未登录 · 点击验证身份证与手机号后挂号</text>
+  </view>
+
+  <view class="quick">
+    <view class="quick-item" bindtap="goRegister">
+      <view class="quick-no">01</view>
+      <view class="quick-title">预约挂号</view>
+      <view class="quick-desc">科室 / 医生 / 号源</view>
+    </view>
+    <view class="quick-item" bindtap="goRecords">
+      <view class="quick-no">02</view>
+      <view class="quick-title">挂号记录</view>
+      <view class="quick-desc">候诊进度与费用</view>
+    </view>
+  </view>
+
+  <view wx:if="{{error}}" class="notice" bindtap="goServer">{{error}}（点击设置服务器地址）</view>
+
+  <view class="section">
+    <view class="section-head">
+      <text class="section-no">03</text>
+      <text class="section-title">开放科室</text>
+      <text class="section-extra">{{loading ? '加载中' : depts.length + ' 个科室'}}</text>
+    </view>
+    <view class="dept-row" wx:for="{{depts}}" wx:key="id" bindtap="goRegister">
+      <view>
+        <text>{{item.name}}</text>
+        <text class="dept-location" wx:if="{{item.location}}">{{item.location}}</text>
+      </view>
+      <text class="dept-arrow">→</text>
+    </view>
+    <view wx:if="{{!loading && depts.length === 0}}" class="empty">暂无开放科室</view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <text class="section-no">04</text>
+      <text class="section-title">就诊须知</text>
+    </view>
+    <view class="tip">请携带身份证或医保卡，提前 15 分钟到院取号。</view>
+    <view class="tip">医保患者挂号后由接诊医生指定结算方式，请如实告知参保信息。</view>
+    <view class="tip">退号需在就诊当日规定时间前办理，过期不予退费。</view>
+  </view>
+
+  <view class="footer-note">MOBILE CLIENT · 手机端</view>
+</view>
